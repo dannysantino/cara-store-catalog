@@ -7,7 +7,7 @@ The accompanying articles cover the [dynamic configuration setup](https://blog.d
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
   subgraph changes["Change-aware monorepo"]
     direction TB
     clientChanges["Changes in client/"]
@@ -63,12 +63,12 @@ The client is a Vite-built static application served by nginx. Its API URL is in
 
 The setup configuration in [`.circleci/config.yml`](.circleci/config.yml) uses `circleci/path-filtering@2.0.1`. It compares changes against the `dev` branch and passes parameters to the continuation configuration:
 
-| Changed path | Parameter set to `true` | Intended workflow |
-| --- | --- | --- |
-| `client/` | `run-client-jobs` | Test, build and publish the client image; deploy to Cloud Run |
-| `server/` | `run-server-jobs` | Build and publish the server image; test it; deploy to ECS |
-| `.circleci/` | Both parameters | Run both package workflows |
-| `deployments/ecs/` | `run-task-job` | Select the server deployment workflow |
+| Changed path       | Parameter set to `true` | Intended workflow                                             |
+| ------------------ | ----------------------- | ------------------------------------------------------------- |
+| `client/`          | `run-client-jobs`       | Test, build and publish the client image; deploy to Cloud Run |
+| `server/`          | `run-server-jobs`       | Build and publish the server image; test it; deploy to ECS    |
+| `.circleci/`       | Both parameters         | Run both package workflows                                    |
+| `deployments/ecs/` | `run-task-job`          | Select the server deployment workflow                         |
 
 Changes under `deployments/cloud-run/` are not mapped to a pipeline parameter. The parameters default to `false` in [`.circleci/continue_config.yml`](.circleci/continue_config.yml).
 
